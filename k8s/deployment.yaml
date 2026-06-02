@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smescloud-website
+  namespace: smescloud-main
+  labels:
+    app: smescloud-website
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: smescloud-website
+  template:
+    metadata:
+      labels:
+        app: smescloud-website
+    spec:
+      containers:
+      - name: smescloud-website
+        image: dhanvb/smescloud-website:latest  # Replace with your image
+        ports:
+        - containerPort: 80
+        resources:
+          limits:
+            memory: "128Mi"
+            cpu: "100m"
+          requests:
+            memory: "64Mi"
+            cpu: "50m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: smescloud-website-service
+  namespace: smescloud-main
+  labels:
+    app: smescloud-website
+spec:
+  type: ClusterIP
+  ports:
+  - port: 80
+    targetPort: 80
+    protocol: TCP
+  selector:
+    app: smescloud-website

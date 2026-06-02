@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tailwind is layered before legacy CSS (style.css) to preserve existing styles */
+
+/* Ensure mobile nav displays when toggled */
+@media (max-width: 767px) {
+  .header__nav.active { display: block; }
+  .header__brand { flex-direction: column; text-align: center; }
+  .header__brand-text {@apply items-center text-center;}
+}
+
+/* Tailwind mappings for legacy classes */
+@layer components {
+  /* Container */
+  .container {@apply max-w-screen-xl mx-auto px-4 md:px-6;}
+
+  /* Header + nav */
+  .header {@apply fixed inset-x-0 top-0 bg-white/95 backdrop-blur border-b border-gray-200 z-[1000] transition;}
+    .header .container {@apply max-w-screen-xl mx-auto px-4 md:px-6;}
+  .header__content {@apply flex items-center justify-between gap-4 md:gap-8 py-3 md:py-4 w-full;}
+  .header__logo {@apply flex items-center justify-start flex-shrink-0;}
+  .header__brand {@apply flex items-center gap-1 md:gap-2 no-underline text-left;}
+  .header__brand { flex-shrink: 0; }
+  .header__nav {@apply ml-auto;}
+  .header__logo, .header__brand {@apply p-0;}
+  .header__logo-lottie {width: clamp(3.5rem, 5vw, 5rem); height: clamp(3.5rem, 5vw, 5rem); display: block; flex-shrink: 0; margin-right: 0;}
+  .header__brand-text {@apply flex flex-col justify-center leading-tight text-left;}
+  .header__brand-title {@apply text-2xl sm:text-3xl font-black text-slate-900;}
+  .header__brand-title { letter-spacing: 0.05rem; }
+  .header__brand-tagline {@apply text-sm sm:text-base font-semibold text-slate-600;}
+  .nav__list {@apply flex list-none items-center gap-3 md:gap-6 xl:gap-8;}
+  .nav__list { flex-wrap: nowrap; }
+  .nav__link {@apply inline-flex items-center leading-none no-underline text-gray-600 font-semibold text-lg md:text-xl transition-colors px-5 py-4 rounded-md hover:text-blue-600 hover:bg-gray-50;}
+  .nav__link { white-space: nowrap; }
+  .nav__link--button { @apply bg-transparent appearance-none cursor-pointer; border: 0; }
+  .nav__submenu-toggle {@apply ml-1 inline-flex items-center justify-center text-gray-500 hover:text-blue-600 rounded-md; width: 32px; height: 32px; background: transparent; border: 0; cursor: pointer; }
+  .nav__submenu-toggle svg { width: 16px; height: 16px; }
+  .nav__item { position: relative; display: flex; align-items: center; }
+  .nav__submenu { display: none; position: absolute; top: 100%; left: 0; background: white; border: 1px solid #e5e7eb; border-radius: 0.5rem; box-shadow: 0 10px 20px rgba(0,0,0,0.08); padding: 0.5rem 0; min-width: 16rem; z-index: 1001; }
+  .nav__submenu.open { display: block; }
+  .nav__item--has-submenu:hover .nav__submenu { display: block; }
+  .nav__sublink { display: block; padding: 0.5rem 1rem; color: #374151; text-decoration: none; font-weight: 500; }
+  .nav__sublink:hover { background: #f9fafb; color: #2563eb; }
+
+  /* Main offset below fixed header */
+  /* Increase main offset to clear larger header */
+  .main {@apply mt-10 md:mt-14;}
+
+  /* Buttons */
+  .btn {@apply inline-flex items-center px-6 py-3 rounded-lg font-semibold no-underline transition border-2 border-transparent text-base leading-none;}
+  .btn--primary {@apply bg-blue-600 text-white border-blue-600 hover:bg-blue-700 hover:border-blue-700 hover:-translate-y-0.5 shadow-md;}
+  .btn--secondary {@apply bg-transparent text-blue-600 border-blue-600 hover:bg-blue-600 hover:text-white hover:-translate-y-0.5 shadow-md;}
+
+  /* Brand (VSHN-like) buttons */
+  .btn--brand {@apply bg-indigo-600 text-white border-indigo-600 hover:bg-indigo-700 hover:border-indigo-700 hover:-translate-y-0.5 shadow-md;}
+  .btn--brand-outline {@apply bg-transparent text-indigo-600 border-indigo-600 hover:bg-indigo-600 hover:text-white hover:-translate-y-0.5 shadow-md;}
+
+  /* Chips */
+  .chip {@apply inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm font-medium;}
+  .chip--brand {@apply border-indigo-200 text-indigo-700 bg-indigo-50;}
+  .chip__dot {@apply h-1.5 w-1.5 rounded-full bg-indigo-500;}
+
+  /* Service tiles */
+  .service-tile {
+    @apply rounded-xl p-8 shadow-md transition cursor-pointer border-2 border-transparent transform hover:-translate-y-2 hover:shadow-xl hover:border-blue-600 active:-translate-y-1 active:scale-95;
+    position: relative;
+    overflow: hidden;
+    min-height: 260px;
+    display: flex;
+    align-items: flex-end;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .service-tile--startup { background-image: url('/images/dev-deploy.jpg'); }
+  .service-tile--business { background-image: url('/images/dashboards.jpg'); }
+  .service-tile::before {
+    content: ""; position: absolute; inset: 0; z-index: 0;
+    background: linear-gradient(to top,
+      rgba(0,0,0,0.82) 0%,
+      rgba(0,0,0,0.58) 35%,
+      rgba(0,0,0,0.22) 70%,
+      rgba(0,0,0,0.08) 100%);
+    opacity: 0.85; transition: opacity 0.25s ease; border-radius: inherit;
+  }
+  .service-tile:hover::before { opacity: 0.95; }
+  .service-tile__content { position: relative; z-index: 1; color: #fff; text-shadow: 0 3px 12px rgba(0,0,0,0.6), 0 1px 2px rgba(0,0,0,0.8); }
+  .service-tile__title { @apply text-2xl font-extrabold mb-4; color: #fff; }
+  .service-tile__description { color: #fff; @apply mb-6 leading-relaxed font-semibold; }
+
+  /* Page hero */
+  .page-hero__title {@apply text-4xl font-bold text-gray-900 mb-4 leading-tight;}
+  .page-hero__subtitle {@apply text-lg text-gray-600 mx-auto;}
+
+  /* Marquee utility for hero keyword */
+  @keyframes marquee-ltr {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  .marquee-wrap { display: inline-block; overflow: hidden; vertical-align: middle; }
+  .marquee { display: inline-block; white-space: nowrap; animation: marquee-ltr 9s linear infinite; will-change: transform; }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { animation: none; }
+  }
+}
+
+  /* Make footer stick to bottom on short pages */
+  html, body { height: 100%; }
+  body { display: flex; min-height: 100%; flex-direction: column; }
+  .main { flex: 1 0 auto; }
+
+  /* Mobile submenu: show as block inside flow when header nav is open */
+  @media (max-width: 767px) {
+    .nav__item--has-submenu { width: 100%; }
+    .nav__submenu { position: static; border: 0; box-shadow: none; padding: 0; min-width: 0; margin-left: 2.5rem; }
+  .nav__sublink { padding: 0.25rem 0.5rem; display: block; }
+  }
+
+  .logo-marquee {
+    animation: logoMarquee 28s linear infinite;
+    width: max-content;
+  }
+
+  @keyframes logoMarquee {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo-marquee { animation: none; }
+  }
